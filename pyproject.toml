@@ -1,0 +1,22 @@
+[project]
+name = "goit-py-web-10"
+version = "0.1.0"
+description = ""
+authors = [
+    {name = "Nazar",email = "lolkolo519@gmail.com"}
+]
+requires-python = "3.12.10"
+dependencies = [
+    "django (>=6.0.5,<7.0.0)",
+    "pymongo (>=4.17.0,<5.0.0)",
+    "psycopg2 (>=2.9.12,<3.0.0)",
+    "python-dotenv (>=1.2.2,<2.0.0)"
+]
+
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.poetry]
+package-mode = false

@@ -1,0 +1,53 @@
+{% extends 'quotes/base.html' %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-8 offset-md-2">
+        {% if form.errors %}
+        <div class="alert alert-danger">
+            {{ form.errors }}
+        </div>
+        {% endif %}
+        <div class="card shadow-sm p-4">
+
+            <h2 class="mb-4 text-center">Add author</h2>
+
+            <form method="post">
+                {% csrf_token %}
+
+                <div class="mb-3">
+                    <label class="form-label">Fullname</label>
+                    {{ form.fullname }}
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Birthday</label>
+                    {{ form.born_date }}
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Birthplace</label>
+                    {{ form.born_location }}
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Description</label>
+                    {{ form.description }}
+                </div>
+
+                <div class="d-flex justify-content-between">
+                    <a href="/" class="btn btn-secondary">
+                        Back
+                    </a>
+
+                    <button type="submit" class="btn btn-success">
+                        Submit
+                    </button>
+                </div>
+            </form>
+
+        </div>
+
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,44 @@
+{% extends 'quotes/base.html' %}
+
+{% block content %}
+
+<div class="container">
+    {% if form.errors and form.non_field_errors %}
+    <div class="alert alert-danger" role="alert">
+        {{ form.non_field_errors }}
+    </div>
+    {% endif %}
+    <h2>Upload quote</h2>
+
+    <form method="post">
+        {% csrf_token %}
+        <div class="row">
+            <div class="form-group col-xs-3">
+                <label class="form-label">Quote
+                    {{ form.quote }}
+                </label>
+                <span>{{ form.errors.quote }}</span>
+            </div>
+        </div>
+        <div class="row">
+            <div class="form-group col-xs-3">
+                <label class="form-label">Tags
+                    {{ form.tags }}
+                </label>
+                <span>{{ form.errors.tags }}</span>
+            </div>
+        </div>
+        <div class="row">
+            <div class="form-group col-xs-3">
+                <label class="form-label">Author
+                    {{ form.author }}
+                </label>
+                <span>{{ form.errors.author }}</span>
+            </div>
+        </div>
+        <button type="submit" class="btn btn-primary">Submit</button>
+    </form>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,43 @@
+{% extends 'quotes/base.html' %}
+
+{% block content %}
+
+<h2 class="mb-4">
+    Quotes with tag: "{{ tag }}"
+</h2>
+
+<div class="row">
+
+    <div class="col-md-8">
+        {% for quote in quotes %}
+        <div class="quote mb-4 p-3 border rounded">
+            <span class="text">
+                {{ quote.quote }}
+            </span>
+            <div class="mt-2">
+                by
+                <small class="author">
+                    {{ quote.author.fullname }}
+                </small>
+                <a class="text-decoration-none" href="{% url 'quotes:author_page' quote.author.id %}">
+                    (about)
+                </a>
+            </div>
+            <div class="tags">
+                Tags:
+                {% for tag in quote.tags.all %}
+                <a class="tag text-decoration-none"
+                   href="{% url 'quotes:filter_by_quote' tag.tag %}">
+                    {{ tag.tag }}
+                </a>
+                {% endfor %}
+            </div>
+        </div>
+        {% empty %}
+        <h4>No quotes found.</h4>
+        {% endfor %}
+    </div>
+
+</div>
+
+{% endblock %}
